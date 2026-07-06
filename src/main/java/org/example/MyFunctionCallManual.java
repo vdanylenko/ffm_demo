@@ -5,13 +5,8 @@ import java.lang.invoke.MethodHandle;
 import java.util.Optional;
 
 import static java.lang.foreign.ValueLayout.JAVA_BYTE;
-import static org.example.mylib_h.hello;
 
 public class MyFunctionCallManual {
-
-    static {
-        System.load("/Users/viktordanylenko/src/c/mylib/libmylib.dylib");
-    }
 
      static void main(String[] args) throws Throwable {
 
@@ -21,12 +16,9 @@ public class MyFunctionCallManual {
 
             MemorySegment nativeStringParameter = arena.allocateFrom(str);
 
-//
-//            SymbolLookup mylib = SymbolLookup.libraryLookup(
-//                    "/Users/viktordanylenko/src/c/mylib/libmylib.dylib", arena);
-
-
-            Optional<MemorySegment> helloAddr = SymbolLookup.loaderLookup().find("hello");
+            Optional<MemorySegment> helloAddr = SymbolLookup.libraryLookup(
+                            "/Users/viktordanylenko/src/c/mylib/libmylib.dylib", arena)
+                    .find("hello");
 
             var layout = MemoryLayout.sequenceLayout(Long.MAX_VALUE, JAVA_BYTE);
 

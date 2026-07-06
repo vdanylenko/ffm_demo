@@ -84,5 +84,227 @@ public class mylib_h extends mylib_h$shared {
            throw new AssertionError("should not reach here", ex$);
         }
     }
+
+    private static class setToFive {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
+            mylib_h.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("setToFive");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * void setToFive(int *i)
+     * }
+     */
+    public static FunctionDescriptor setToFive$descriptor() {
+        return setToFive.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * void setToFive(int *i)
+     * }
+     */
+    public static MethodHandle setToFive$handle() {
+        return setToFive.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * void setToFive(int *i)
+     * }
+     */
+    public static MemorySegment setToFive$address() {
+        return setToFive.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * void setToFive(int *i)
+     * }
+     */
+    public static void setToFive(MemorySegment i) {
+        var mh$ = setToFive.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("setToFive", i);
+            }
+            mh$.invokeExact(i);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class data$constants {
+        public static final GroupLayout LAYOUT = data.layout();
+        public static final MemorySegment SEGMENT = SYMBOL_LOOKUP.findOrThrow("data").reinterpret(LAYOUT.byteSize());
+    }
+
+    /**
+     * Layout for variable:
+     * {@snippet lang=c :
+     * struct {
+     *     char b;
+     *     int i;
+     *     long l;
+     * } data
+     * }
+     */
+    public static GroupLayout data$layout() {
+        return data$constants.LAYOUT;
+    }
+
+    /**
+     * Getter for variable:
+     * {@snippet lang=c :
+     * struct {
+     *     char b;
+     *     int i;
+     *     long l;
+     * } data
+     * }
+     */
+    public static MemorySegment data() {
+        return data$constants.SEGMENT;
+    }
+
+    /**
+     * Setter for variable:
+     * {@snippet lang=c :
+     * struct {
+     *     char b;
+     *     int i;
+     *     long l;
+     * } data
+     * }
+     */
+    public static void data(MemorySegment varValue) {
+        MemorySegment.copy(varValue, 0L, data$constants.SEGMENT, 0L, data$constants.LAYOUT.byteSize());
+    }
+
+    private static class sleep10s {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(    );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("sleep10s");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * void sleep10s()
+     * }
+     */
+    public static FunctionDescriptor sleep10s$descriptor() {
+        return sleep10s.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * void sleep10s()
+     * }
+     */
+    public static MethodHandle sleep10s$handle() {
+        return sleep10s.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * void sleep10s()
+     * }
+     */
+    public static MemorySegment sleep10s$address() {
+        return sleep10s.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * void sleep10s()
+     * }
+     */
+    public static void sleep10s() {
+        var mh$ = sleep10s.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("sleep10s");
+            }
+            mh$.invokeExact();
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class callfunction {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
+            mylib_h.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("callfunction");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * void callfunction(void (*function)(void))
+     * }
+     */
+    public static FunctionDescriptor callfunction$descriptor() {
+        return callfunction.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * void callfunction(void (*function)(void))
+     * }
+     */
+    public static MethodHandle callfunction$handle() {
+        return callfunction.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * void callfunction(void (*function)(void))
+     * }
+     */
+    public static MemorySegment callfunction$address() {
+        return callfunction.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * void callfunction(void (*function)(void))
+     * }
+     */
+    public static void callfunction(MemorySegment function) {
+        var mh$ = callfunction.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("callfunction", function);
+            }
+            mh$.invokeExact(function);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
 }
 
